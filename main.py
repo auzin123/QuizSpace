@@ -1,26 +1,19 @@
-"""Главный модуль."""
+﻿import arcade
+from sound import SoundManager
+from menu_view import MenuView
 
-import arcade
-import config
+BACKGROUND_COLOR = (12, 25, 40)
 
-class GameView(arcade.View):
-    """Представление игры."""
-
-    def __init__(self) -> None:
-        """Инициализация представления игры."""
-        super().__init__()
-        self.sprites = arcade.SpriteList()
-        self.button = arcade.SpriteSolidColor(200, 100, arcade.color.BLUE)
-
-
-    def on_key_press(self, symbol: int, _: int) -> None:
-        """Обработка нажатия клавиш."""
-        if symbol == arcade.key.ESCAPE:
-            arcade.exit()
-
+class App(arcade.Window):
+    def __init__(self):
+        super().__init__(fullscreen=True, title="Викторина про космос")
+        self.player = SoundManager()
+        self.player.play("background", is_loop=True, volume=0.5)
+        
+        view = MenuView()
+        self.show_view(view)
 
 if __name__ == "__main__":
-    window = arcade.Window(fullscreen=True, title="SCREEN_TITLE")
-    window.set_mouse_visible(True)
-    window.show_view(GameView())
+    app = App()
+    arcade.set_background_color(BACKGROUND_COLOR)
     arcade.run()

@@ -1,11 +1,21 @@
-"""Конфиг."""
+﻿"""Модуль конфигурации."""
 
+import sys
 from pathlib import Path
 
-DIR = Path(__file__).resolve().parent
-DIR_ASSETS = DIR / "assets"
-DIR_IMG = DIR_ASSETS / "img"
-DIR_SOUND = DIR_ASSETS / "sound"
-DIR_FONT = DIR_ASSETS / "font"
+TITLE = "Викторина про космос"
 
-FPS = 60
+if getattr(sys, "frozen", False):  # открыто из EXE
+    BASE_DIR = Path(getattr(sys, "_MEIPASS", sys.executable)).resolve()
+    STATS_PATH = Path(sys.executable).parent.resolve() / "base.json"
+else:  # открыто из py файла
+    BASE_DIR = Path(__file__).resolve().parent
+    STATS_PATH = BASE_DIR / "base.json"
+
+ASSETS_DIR = BASE_DIR / "assets"
+DIR_IMG = ASSETS_DIR / "img"
+FONT_DIR = ASSETS_DIR / "font"
+DIR_SOUND = ASSETS_DIR / "sound"
+STATS_PATH = BASE_DIR / "statistics.json"
+
+FONT_SIZE = 20
